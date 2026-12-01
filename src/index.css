@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/* Light pastel theme: off-white page, white cards, slate text,
+   violet → cyan accent gradient. */
+@theme {
+  --color-page: #f8fafc;        /* page background */
+  --color-card: #ffffff;        /* card surfaces */
+  --color-heading: #111827;     /* headings */
+  --color-fg: #475569;          /* body paragraphs */
+  --color-muted: #64748b;       /* secondary text */
+  --color-nav: #334155;         /* navigation and chip text */
+  --color-line: #e2e8f0;        /* subtle gray borders */
+  --color-line-strong: #cbd5e1;
+  --color-violet: #8b5cf6;      /* accent */
+  --color-cyan: #06b6d4;        /* accent */
+  --color-violet-soft: #f3efff; /* active / selected backgrounds */
+  --color-violet-ink: #6d28d9;  /* violet text on light surfaces (AA) */
+  --color-cyan-ink: #0e7490;    /* cyan text on light surfaces (AA) */
+  --color-azure: #3b82f6;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-page);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-page text-fg font-sans antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 { color: var(--color-heading); text-wrap: balance; }
+  ::selection {
+    background: rgb(139 92 246 / 0.2);
+    color: var(--color-heading);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  .skip-link {
+    @apply fixed top-4 z-[100] rounded-lg bg-violet-ink px-4 py-2 font-medium text-white;
+    left: -9999px;
+  }
+  .skip-link:focus { left: 1rem; }
+
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+
+  /* Card surface: white, subtle gray border, soft shadow */
+  .glass {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.10);
+  }
+
+  .gradient-text {
+    background: linear-gradient(100deg, #7c3aed 0%, #8b5cf6 35%, #0891b2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Card whose border lights up with a gradient that follows the cursor */
+  .glow-card {
+    position: relative;
+    isolation: isolate;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .glow-card:hover {
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 16px 36px -16px rgb(109 40 217 / 0.22);
+  }
+  .glow-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgb(6 182 212 / 0.75), rgb(139 92 246 / 0.6) 40%, transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .glow-card:hover::before, .glow-card:focus-within::before { opacity: 1; }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-card px-3 py-1 text-[13px] text-nav transition-colors;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl px-6 py-3 font-medium text-white transition hover:-translate-y-0.5;
+    background: linear-gradient(110deg, #7c3aed, #8b5cf6 45%, #0891b2);
+    box-shadow: 0 10px 30px -12px rgb(124 58 237 / 0.55);
+  }
+  .btn-primary:hover { box-shadow: 0 14px 34px -12px rgb(124 58 237 / 0.65); }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line-strong bg-card px-6 py-3 font-medium text-heading transition hover:-translate-y-0.5 hover:border-violet hover:text-violet-ink;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+  }
+  .icon-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line-strong bg-card text-nav transition hover:-translate-y-0.5 hover:border-violet hover:text-violet-ink;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line-strong bg-card px-4 py-3 text-heading placeholder:text-slate-400 transition focus:border-violet focus:outline-none focus:ring-4 focus:ring-violet/15;
+  }
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(55rem 38rem at 88% -8%, rgb(139 92 246 / 0.10), transparent 60%),
+    radial-gradient(45rem 32rem at -8% 28%, rgb(6 182 212 / 0.07), transparent 60%),
+    radial-gradient(40rem 30rem at 60% 110%, rgb(139 92 246 / 0.06), transparent 60%);
+}
+main, header, footer { position: relative; z-index: 1; }
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgb(15 23 42 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 23 42 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+.caret {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--color-violet);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
