@@ -18,8 +18,8 @@ jobs:
         with:
           node-version: 20
       - run: npm ci || npm install
-      - run: npm run build -- --base=/portfolio/
-      - uses: actions/upload-pages-artifact@v3
+      - run: npm run build -- --base=/Portfolio/
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
       - uses: actions/deploy-pages@v4
